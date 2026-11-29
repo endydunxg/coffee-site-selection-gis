@@ -1,0 +1,10 @@
+geopandas
+shapely
+osmnx
+folium
+streamlit
+streamlit-folium
+geopy
+numpy
+pandas
+

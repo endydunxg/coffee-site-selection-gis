@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","name":"boundary","crs":{"type":"name","properties":{"name":"EPSG:4326"}},"features":[{"type":"Feature","properties":{"name":"Khu vực nghiên cứu Cầu Giấy"},"geometry":{"type":"Polygon","coordinates":[[[105.755,21.020],[105.810,21.020],[105.810,21.060],[105.755,21.060],[105.755,21.020]]]}}]}

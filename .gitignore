@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+cache/
+.ipynb_checkpoints/
+*.shp
+*.shx
+*.dbf
+*.cpg
+.DS_Store
+

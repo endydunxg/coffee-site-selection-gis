@@ -68,9 +68,9 @@ streamlit run app.py
 
 | Thành viên | Nhánh | Phạm vi file được phép sửa |
 |---|---|---|
-| Thành viên 1 | `feat/core-and-data` | `core/*`, `data/*`, `requirements.txt`, `.gitignore` |
-| Thành viên 2 | `feat/spatial-analysis` | `plugins/mod2_demand_buffer.py`, `plugins/mod3_competitor_diff.py` |
-| Thành viên 3 | `feat/scoring-and-map` | `plugins/mod4_scoring_sjoin.py`, `core/map_visualizer.py`, `app.py` |
+| Nguyễn Đức Minh | `feat/core-and-data` | `core/*`, `data/*`, `requirements.txt`, `.gitignore` |
+| Ngô Đức Dũng | `feat/spatial-analysis` | `plugins/mod2_demand_buffer.py`, `plugins/mod3_competitor_diff.py` |
+| Vũ Minh Thành | `feat/scoring-and-map` | `plugins/mod4_scoring_sjoin.py`, `core/map_visualizer.py`, `app.py` |
 
 `plugins/__init__.py`, `plugins/mod1_data_loader.py` và `README.md` cần được nhóm thống nhất trước khi sửa. Mỗi thành viên đồng bộ `main`, tạo nhánh, chỉ stage file được giao:
 

@@ -10,6 +10,7 @@ class CompetitorDifferencePlugin(GISPlugin):
 
     def render_controls(self, context):
         import streamlit as st
+        st.markdown("#### 3 · Mức cạnh tranh")
         return {"competitor_buffer": st.slider("Bán kính tránh quán hiện hữu (m)", 50, 500, 180, 10, key="m3_competitor_buffer")}
 
     def process(self, context, params):

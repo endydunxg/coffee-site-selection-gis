@@ -10,6 +10,7 @@ class DemandBufferPlugin(GISPlugin):
 
     def render_controls(self, context):
         import streamlit as st
+        st.markdown("#### 2 · Nhu cầu & tiếp cận")
         return {"school_buffer": st.slider("Bán kính trường/KTX (m)", 200, 1200, 600, 50, key="m2_school_buffer"),
                 "road_buffer": st.slider("Bán kính trục đường (m)", 50, 500, 180, 10, key="m2_road_buffer")}
 

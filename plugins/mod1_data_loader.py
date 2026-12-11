@@ -11,6 +11,8 @@ class DataLoaderPlugin(GISPlugin):
     def render_controls(self, context):
         try:
             import streamlit as st
+            st.markdown("#### 1 · Dữ liệu")
+            st.caption("Dùng dữ liệu mẫu hoặc tải thêm quán cà phê từ OpenStreetMap.")
             return {"use_osm": st.checkbox("Tải bổ sung từ OpenStreetMap", value=False, key="m1_use_osm")}
         except ImportError:
             return {"use_osm": False}

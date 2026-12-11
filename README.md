@@ -2,13 +2,13 @@
 
 ## 1. Tổng quan kiến trúc và quy trình phân tích
 
-Đây là hệ thống GIS hỗ trợ tìm vị trí mở quán cà phê tối ưu cho sinh viên tại khu vực mẫu Quận Cầu Giấy, Hà Nội. Ứng dụng Streamlit có sidebar chỉnh tham số và bản đồ Folium cùng bảng Top 5. Kiến trúc kết hợp Plugin / Registry Pattern và pipeline tuần tự: CRS Projection -> Buffer/Intersect -> Difference -> Point in Polygon & Spatial Join.
+Đây là hệ thống GIS hỗ trợ tìm vị trí mở quán cà phê tối ưu cho sinh viên tại khu vực mẫu Quận Cầu Giấy, Hà Nội. Ứng dụng Streamlit có các tab tổng quan, bản đồ, lưới ứng viên và phương pháp; cho phép chỉnh tham số, trọng số chấm điểm, lọc/xuất kết quả CSV và GeoJSON. Kiến trúc kết hợp Plugin / Registry Pattern và pipeline tuần tự: CRS Projection -> Buffer/Intersect -> Difference -> Point in Polygon & Spatial Join.
 
 ## 2. Cấu trúc thư mục
 
 ```text
 coffee-site-selection-gis/
-├── app.py                         # Giao diện Streamlit hai cột và bản đồ Folium
+├── app.py                         # Dashboard Streamlit, lọc và xuất kết quả
 ├── requirements.txt               # Danh sách thư viện Python cần cài
 ├── .gitignore                     # Các file/thư mục không đưa vào Git
 ├── README.md                      # Tài liệu dự án và quy trình cộng tác
@@ -31,6 +31,16 @@ coffee-site-selection-gis/
     ├── competitors.geojson        # 15 quán cà phê cạnh tranh mẫu
     └── amenities.geojson          # 15 tiện ích phục vụ chấm điểm
 ```
+
+## Chức năng giao diện
+
+- **Tổng quan:** thống kê khu vực, số ứng viên và Top 5; tải danh sách đề xuất dạng CSV hoặc GeoJSON.
+- **Bản đồ:** bật/tắt các lớp trường học, quán hiện hữu, tiện ích, vùng cầu, vùng tiềm năng, đường và lưới ứng viên.
+- **Ứng viên:** lọc theo điểm tối thiểu, sắp xếp theo điểm và tải kết quả đã lọc dạng CSV có tọa độ.
+- **Thiết lập:** điều chỉnh bán kính phân tích, độ thưa lưới và trọng số trường học/tiện ích trước khi chạy lại.
+- **Dữ liệu & phương pháp:** xem số lượng dữ liệu đầu vào và các bước tính điểm.
+
+Điểm ứng viên được tính theo công thức `số trường học/KTX × trọng số trường học + số tiện ích × trọng số tiện ích` trong bán kính lân cận đã chọn. Kết quả phụ thuộc vào dữ liệu mẫu hoặc dữ liệu OpenStreetMap được tải tại thời điểm chạy.
 
 ## 3. Cài đặt và chạy
 

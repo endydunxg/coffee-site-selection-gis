@@ -16,6 +16,29 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+theme_mode = st.sidebar.selectbox("🎨 Giao diện", ["Sáng", "Tối"], key="theme_mode")
+if theme_mode == "Tối":
+    theme_css = """
+    <style>
+    .stApp { background: #111827 !important; color: #f9fafb !important; }
+    section[data-testid="stSidebar"] { background: #1f2937 !important; border-color: #374151 !important; }
+    .project-title { color: #f9fafb !important; }
+    .project-subtitle { color: #cbd5e1 !important; }
+    div[data-testid="stMetric"] { background: #1f2937 !important; border-color: #374151 !important; }
+    div[data-testid="stMetricLabel"], div[data-testid="stMetricValue"] { color: #f9fafb !important; }
+    </style>
+    """
+else:
+    theme_css = """
+    <style>
+    .stApp { background: #f5f7fa !important; color: #16324f !important; }
+    section[data-testid="stSidebar"] { background: #ffffff !important; border-color: #e5e7eb !important; }
+    .project-title { color: #16324f !important; }
+    .project-subtitle { color: #64748b !important; }
+    div[data-testid="stMetric"] { background: #ffffff !important; border-color: #e5e7eb !important; }
+    </style>
+    """
+st.markdown(theme_css, unsafe_allow_html=True)
 
 st.markdown(
     """
@@ -209,3 +232,4 @@ with data_tab:
         """
     )
     st.info("Đây là kết quả hỗ trợ ra quyết định dựa trên dữ liệu không gian, cần kết hợp khảo sát thực địa trước khi đầu tư.")
+

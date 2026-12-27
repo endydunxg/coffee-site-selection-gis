@@ -1,11 +1,10 @@
-geopandas
-shapely
-osmnx
-folium
-streamlit
-streamlit-folium
+streamlit==1.69.0
+streamlit-folium==0.28.1
+folium==1.0.0
+geopandas==1.2.1
+shapely==2.2.0
+osmnx==2.2.0
 geopy
 numpy
-pandas
 pandas
 

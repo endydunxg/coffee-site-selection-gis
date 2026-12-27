@@ -5,7 +5,7 @@ import streamlit as st
 from streamlit_folium import st_folium
 
 from core.crs_utils import to_metric
-from core.map_visualizer import build_map
+from core.map_visualizer import build_legend_html, build_map
 from core.pipeline import GISPipeline
 from plugins import discover_plugins
 
@@ -158,7 +158,8 @@ if parameters:
     st.caption("Tham số lần chạy gần nhất · " + "  •  ".join(parameters))
 
 summary_tab, map_tab, candidates_tab, data_tab = st.tabs(
-    ["📌 Tổng quan", "🗺️ Bản đồ", "📊 Ứng viên", "📚 Dữ liệu & phương pháp"]
+    ["📌 Tổng quan", "🗺️ Bản đồ", "📊 Ứng viên", "📚 Dữ liệu & phương pháp"],
+    key="main_tabs", on_change="rerun",
 )
 
 with summary_tab:
@@ -185,7 +186,10 @@ with summary_tab:
 with map_tab:
     st.subheader("Bản đồ phân tích không gian")
     st.caption("Bật hoặc tắt từng lớp bằng bảng điều khiển ở góc bản đồ. Điểm màu cam là các vị trí Top 5.")
-    st_folium(build_map(result), width=None, height=700, use_container_width=True, returned_objects=[])
+    if map_tab.open:
+        st_folium(build_map(result), width=None, height=700, use_container_width=True,
+                  returned_objects=[], key="main_map")
+        st.markdown(build_legend_html(dark=theme_mode == "Tối"), unsafe_allow_html=True)
 
 with candidates_tab:
     st.subheader("Danh sách điểm ứng viên")
@@ -199,7 +203,10 @@ with candidates_tab:
         )
         filtered = candidates[candidates["score"] >= minimum_score].copy()
         filtered = filtered.sort_values(["score", "school_count", "amenity_count"], ascending=False)
-        row_limit = st.slider("Số dòng hiển thị", 1, min(100, len(filtered)), min(20, len(filtered)))
+        if len(filtered) > 1:
+            row_limit = st.slider("Số dòng hiển thị", 1, min(100, len(filtered)), min(20, len(filtered)))
+        else:
+            row_limit = len(filtered)
         shown = filtered.head(row_limit)
         st.caption(f"Có {len(filtered):,} ứng viên đạt ngưỡng; đang hiển thị {len(shown):,} vị trí.")
         st.dataframe(add_coordinates(shown), use_container_width=True, hide_index=True)
